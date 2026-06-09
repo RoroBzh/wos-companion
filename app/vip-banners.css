@@ -1,0 +1,275 @@
+/* ===========================================================
+   WOS Companion — Bannières de profil animées + emblèmes
+   Réutilisable : page VIP, hero du dashboard, tchat, profils.
+   Une bannière = <div class="wbanner wb-<style>"> … </div>
+   La bannière gratuite utilise --c1/--c2 ; emblème via .wb-emblem.
+   =========================================================== */
+
+.wbanner {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1d2347;
+  isolation: isolate;
+}
+.wbanner > * { position: relative; z-index: 2; }
+.wbanner::before, .wbanner::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wbanner *, .wbanner::before, .wbanner::after { animation: none !important; }
+}
+
+/* 1. Aurore (GRATUITE — couleurs personnalisables) */
+.wb-aurore { background: linear-gradient(120deg, var(--c1, #7c6cf0), var(--c2, #67e8f9)); }
+.wb-aurore::before {
+  background: radial-gradient(60% 120% at 20% -10%, rgba(255, 255, 255, 0.38), transparent 60%),
+    radial-gradient(50% 120% at 80% 120%, rgba(255, 255, 255, 0.22), transparent 60%);
+  mix-blend-mode: screen; animation: wbDrift 9s ease-in-out infinite alternate;
+}
+.wb-aurore::after {
+  background: radial-gradient(95% 130% at 25% 12%, rgba(255, 255, 255, 0.14), transparent 62%);
+  mix-blend-mode: screen; animation: wbDrift 14s ease-in-out infinite alternate; opacity: 0.8;
+}
+
+/* 2. Givre */
+.wb-givre { background: linear-gradient(135deg, #13314f, #1d4a6b 55%, #2a6f96); }
+.wb-givre::before {
+  background: conic-gradient(from 0deg at 30% 40%, transparent, rgba(160, 232, 255, 0.5), transparent 40%),
+    conic-gradient(from 180deg at 75% 70%, transparent, rgba(120, 200, 255, 0.45), transparent 35%);
+  filter: blur(6px); animation: wbSpin 14s linear infinite;
+}
+.wb-givre::after {
+  background: linear-gradient(105deg, transparent 30%, rgba(220, 245, 255, 0.55) 48%, transparent 60%);
+  background-size: 250% 100%; animation: wbSweep 4.5s ease-in-out infinite;
+}
+
+/* 3. Blizzard */
+.wb-blizzard { background: linear-gradient(160deg, #243056, #16213f); }
+.wb-blizzard::before {
+  background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 60%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, #cfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 55% 15%, #cfe6ff, transparent);
+  background-size: 120px 120px; animation: wbSnow 3.2s linear infinite;
+}
+.wb-blizzard::after {
+  background: linear-gradient(115deg, transparent, rgba(180, 210, 255, 0.18) 50%, transparent);
+  background-size: 200% 100%; animation: wbSlide 6s linear infinite;
+}
+
+/* 4. Nébuleuse */
+.wb-nebuleuse { background: radial-gradient(120% 130% at 30% 20%, #3a2a78, #1a1542 70%); }
+.wb-nebuleuse::before {
+  background: radial-gradient(40% 60% at 70% 30%, rgba(155, 140, 255, 0.55), transparent 60%),
+    radial-gradient(45% 70% at 25% 80%, rgba(103, 232, 249, 0.4), transparent 60%);
+  mix-blend-mode: screen; animation: wbPulse 6s ease-in-out infinite;
+}
+.wb-nebuleuse::after {
+  background-image: radial-gradient(1.5px 1.5px at 15% 25%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 60% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 75% 15%, #fff, transparent);
+  animation: wbTwinkle 3.5s ease-in-out infinite;
+}
+
+/* 5. Royal */
+.wb-royal { background: linear-gradient(135deg, #4a2f12, #7a4a18 50%, #3a2410); }
+.wb-royal::before {
+  background: radial-gradient(60% 120% at 25% 0%, rgba(255, 225, 150, 0.55), transparent 60%),
+    radial-gradient(50% 120% at 85% 120%, rgba(255, 170, 120, 0.4), transparent 60%);
+  mix-blend-mode: screen; animation: wbPulse 5.5s ease-in-out infinite;
+}
+.wb-royal::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 238, 190, 0.7) 50%, transparent 62%);
+  background-size: 250% 100%; animation: wbSweep 3.8s ease-in-out infinite;
+}
+
+/* 6. Prisme */
+.wb-prisme {
+  background: linear-gradient(120deg, #9b8cff, #67e8f9, #7ee0c6, #ff9bc4, #9b8cff);
+  background-size: 300% 300%; animation: wbHue 16s ease infinite;
+}
+.wb-prisme::after {
+  background: radial-gradient(90% 120% at 72% 18%, rgba(255, 255, 255, 0.12), transparent 60%);
+  mix-blend-mode: screen; animation: wbDrift 15s ease-in-out infinite alternate; opacity: 0.75;
+}
+
+/* 7. Braise glaciale */
+.wb-braise { background: linear-gradient(0deg, #0c2740, #142a4f 60%, #1d1f4a); }
+.wb-braise::before {
+  background: radial-gradient(40% 80% at 30% 110%, rgba(103, 232, 249, 0.6), transparent 60%),
+    radial-gradient(45% 90% at 70% 120%, rgba(124, 108, 240, 0.55), transparent 60%);
+  mix-blend-mode: screen; animation: wbFlame 2.8s ease-in-out infinite;
+}
+.wb-braise::after {
+  background-image: radial-gradient(2px 2px at 30% 70%, rgba(160, 240, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 65% 80%, rgba(190, 170, 255, 0.9), transparent);
+  background-size: 90px 90px; animation: wbRise 4s linear infinite;
+}
+
+/* 8. Diamant */
+.wb-diamant { background: linear-gradient(135deg, #243a5e, #3a5a82 50%, #26405f); }
+.wb-diamant::before {
+  background: radial-gradient(60% 120% at 50% -20%, rgba(220, 245, 255, 0.45), transparent 60%);
+  animation: wbPulse 5s ease-in-out infinite;
+}
+.wb-diamant::after {
+  background-image: radial-gradient(2.5px 2.5px at 20% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 55% 65%, #d8f3ff, transparent),
+    radial-gradient(2.5px 2.5px at 80% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 38% 80%, #fff, transparent);
+  background-size: 140px 140px; animation: wbTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes wbDrift { 0% { transform: translateX(-6%) translateY(-3%); } 100% { transform: translateX(6%) translateY(3%); } }
+@keyframes wbSlide { 0% { background-position: 0 0; } 100% { background-position: 200% 0; } }
+@keyframes wbSpin { 0% { transform: rotate(0deg) scale(1.4); } 100% { transform: rotate(360deg) scale(1.4); } }
+@keyframes wbSweep { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+@keyframes wbSnow { 0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 30px 120px, -20px 120px, 15px 120px, -25px 120px, 10px 120px; } }
+@keyframes wbPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+@keyframes wbTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes wbHue { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes wbFlame { 0%, 100% { transform: translateY(4%) scaleY(1); } 50% { transform: translateY(-3%) scaleY(1.08); } }
+@keyframes wbRise { 0% { background-position: 0 90px; opacity: 0; } 20% { opacity: 1; } 100% { background-position: 0 -30px; opacity: 0; } }
+
+/* Emblème (logo de la bannière gratuite) */
+.wb-emblem {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 64px; height: 64px; display: grid; place-items: center; opacity: 0.92;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+.wb-emblem svg { width: 100%; height: 100%; }
+
+/* ===========================================================
+   Bannières élaborées (ambiances esthétiques, CSS pur)
+   =========================================================== */
+
+/* Couchant Rosé */
+.wb-couchant { background: linear-gradient(180deg, #ff9ec7 0%, #ffc4d6 26%, #ffd9b0 46%, #ffb3a0 58%, #7fb6d6 72%, #3f6f9e 100%); }
+.wb-couchant::before {
+  background: radial-gradient(circle at 50% 44%, rgba(255, 250, 230, 0.95), rgba(255, 225, 180, 0.5) 18%, transparent 36%),
+    linear-gradient(180deg, transparent 60%, rgba(255, 240, 200, 0.5) 62%, transparent 64%, rgba(255, 240, 200, 0.35) 70%, transparent 72%, rgba(255, 240, 200, 0.25) 80%, transparent 82%);
+  animation: wbPulse 5s ease-in-out infinite;
+}
+.wb-couchant::after {
+  top: auto; height: 46%; bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 248, 222, 0.2) 32%, transparent 66%);
+  animation: wbPulse 7s ease-in-out infinite; opacity: 0.8;
+}
+
+/* Sakura */
+.wb-sakura { background: linear-gradient(180deg, #241a4d, #3a2160 55%, #1c1336); }
+.wb-sakura::before {
+  background: radial-gradient(circle at 80% 30%, #fff6e8 0 6%, rgba(255, 228, 196, 0.6) 9%, transparent 22%),
+    radial-gradient(60% 80% at 80% 30%, rgba(255, 180, 210, 0.35), transparent 60%);
+  animation: wbPulse 6s ease-in-out infinite;
+}
+.wb-sakura::after {
+  background-image: radial-gradient(3px 2px at 15% 10%, #ffc1de, transparent),
+    radial-gradient(2px 2px at 40% 30%, #ffd9ea, transparent),
+    radial-gradient(3px 2px at 65% 18%, #ffb3d4, transparent),
+    radial-gradient(2px 2px at 88% 42%, #ffd0e6, transparent),
+    radial-gradient(2.5px 2px at 28% 60%, #ffc1de, transparent),
+    radial-gradient(2px 2px at 55% 75%, #ffd9ea, transparent);
+  background-size: 160px 160px; animation: wbFall 5.5s linear infinite;
+}
+
+/* Cosmos */
+.wb-cosmos { background: radial-gradient(130% 130% at 25% 15%, #3a2a78, #1a1240 62%, #0c0a26); }
+.wb-cosmos::before {
+  background: radial-gradient(38% 55% at 72% 32%, rgba(155, 140, 255, 0.6), transparent 60%),
+    radial-gradient(42% 60% at 28% 78%, rgba(103, 232, 249, 0.42), transparent 60%),
+    radial-gradient(circle at 84% 22%, rgba(255, 180, 230, 0.7) 0 5%, transparent 9%);
+  mix-blend-mode: screen; animation: wbDrift 11s ease-in-out infinite alternate;
+}
+.wb-cosmos::after {
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 64%, #cfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 68% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 56%, #cfe6ff, transparent);
+  background-size: 200px 200px; animation: wbTwinkle 3.4s ease-in-out infinite;
+}
+
+/* Océan */
+.wb-ocean { background: linear-gradient(180deg, #0a2a44, #0f5e7a 55%, #1f9bb0); }
+.wb-ocean::before {
+  background: radial-gradient(85% 55% at 50% 0%, rgba(180, 245, 255, 0.38), transparent 62%);
+  animation: wbPulse 8s ease-in-out infinite;
+}
+.wb-ocean::after {
+  top: auto; bottom: -6%; height: 60%;
+  background: radial-gradient(120% 80% at 50% 100%, rgba(120, 230, 220, 0.55), transparent 60%);
+  animation: wbWave 5s ease-in-out infinite;
+}
+
+/* Miel Doré */
+.wb-miel { background: linear-gradient(150deg, #5a3a0e, #9a6a16 45%, #c98f1e 75%, #6a4410); }
+.wb-miel::before {
+  background: repeating-linear-gradient(60deg, rgba(255, 225, 150, 0.18) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(-60deg, rgba(255, 225, 150, 0.18) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(0deg, rgba(255, 225, 150, 0.14) 0 2px, transparent 2px 26px);
+  animation: wbPulse 5s ease-in-out infinite;
+}
+.wb-miel::after {
+  background-image: radial-gradient(8px 8px at 22% 35%, rgba(255, 230, 160, 0.7), transparent 70%),
+    radial-gradient(5px 5px at 60% 60%, rgba(255, 240, 190, 0.8), transparent 70%),
+    radial-gradient(10px 10px at 80% 28%, rgba(255, 220, 140, 0.6), transparent 70%),
+    radial-gradient(4px 4px at 40% 80%, rgba(255, 240, 190, 0.85), transparent 70%);
+  background-size: 180px 180px; animation: wbTwinkle 3s ease-in-out infinite;
+}
+
+/* Lucioles Rose */
+.wb-lucioles { background: radial-gradient(130% 120% at 70% 30%, #5a1d44, #2a0f2e 60%, #160a1e); }
+.wb-lucioles::before {
+  background: radial-gradient(45% 65% at 30% 70%, rgba(255, 120, 190, 0.5), transparent 60%),
+    radial-gradient(40% 55% at 75% 25%, rgba(255, 170, 120, 0.4), transparent 60%);
+  mix-blend-mode: screen; animation: wbPulse 5.5s ease-in-out infinite;
+}
+.wb-lucioles::after {
+  background-image: radial-gradient(2.5px 2.5px at 20% 40%, #ffd0e6, transparent),
+    radial-gradient(2px 2px at 55% 62%, #ff9ec7, transparent),
+    radial-gradient(3px 3px at 78% 30%, #ffe0ef, transparent),
+    radial-gradient(2px 2px at 38% 82%, #ffb3d4, transparent),
+    radial-gradient(2px 2px at 88% 70%, #ffd0e6, transparent);
+  background-size: 150px 150px; animation: wbTwinkle 2.4s ease-in-out infinite;
+}
+
+/* Glitch Néon */
+.wb-glitch { background: linear-gradient(120deg, #10081e, #1a0f2e 50%, #0a1228); }
+.wb-glitch::before {
+  background: linear-gradient(90deg, transparent 0 18%, rgba(103, 232, 249, 0.5) 18% 22%, transparent 22% 46%, rgba(255, 120, 200, 0.5) 46% 50%, transparent 50% 74%, rgba(155, 140, 255, 0.5) 74% 78%, transparent 78%);
+  mix-blend-mode: screen; animation: wbGlitch 2.4s steps(8, end) infinite;
+}
+.wb-glitch::after {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px);
+  background-size: 100% 200%; animation: wbScan 6s linear infinite;
+}
+
+/* Crépuscule */
+.wb-crepuscule { background: linear-gradient(180deg, #2a1a52 0%, #7a3a78 34%, #e87a5a 64%, #ffb06a 84%, #ffd99a 100%); }
+.wb-crepuscule::before {
+  background: radial-gradient(circle at 50% 70%, rgba(255, 245, 210, 0.95) 0 8%, rgba(255, 210, 150, 0.5) 12%, transparent 26%);
+  animation: wbPulse 5s ease-in-out infinite;
+}
+.wb-crepuscule::after {
+  top: auto; bottom: 0; height: 34%;
+  background: radial-gradient(140% 120% at 50% 130%, #160a26 60%, transparent 62%);
+}
+
+@keyframes wbFall { 0% { background-position: 0 -60px; } 100% { background-position: 18px 180px; } }
+@keyframes wbWave { 0%, 100% { transform: translateY(4%) scale(1.05); } 50% { transform: translateY(-3%) scale(1.12); } }
+@keyframes wbGlitch {
+  0% { transform: translateX(0); }
+  12% { transform: translateX(-3%); }
+  24% { transform: translateX(2%); }
+  36% { transform: translateX(0); }
+  50% { transform: translateX(4%); filter: hue-rotate(40deg); }
+  62% { transform: translateX(-2%); filter: hue-rotate(0); }
+  100% { transform: translateX(0); }
+}
+@keyframes wbScan { 0% { background-position: 0 0; } 100% { background-position: 0 200%; } }

@@ -1,0 +1,200 @@
+/* ===========================================================
+   Centre VIP — styles scopés sous .wos-vip
+   Portage du <style> de VIP WOS.html (handoff design)
+   =========================================================== */
+
+.wos-vip {
+  min-height: 100vh;
+  color: var(--txt);
+  background: radial-gradient(1000px 700px at 8% -10%, rgba(124, 108, 240, 0.4), transparent 60%),
+    radial-gradient(1000px 760px at 100% 0%, rgba(91, 184, 230, 0.28), transparent 55%),
+    radial-gradient(900px 800px at 85% 110%, rgba(255, 210, 122, 0.14), transparent 60%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-0) 45%, var(--bg-2));
+  background-attachment: fixed;
+  padding: 26px 26px 70px;
+}
+.wos-vip .wrap { max-width: 1080px; margin: 0 auto; }
+.wos-vip h1, .wos-vip h2, .wos-vip h3, .wos-vip h4 { font-family: var(--font-display-stack); font-weight: 600; }
+
+/* top bar */
+.wos-vip .top { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.wos-vip .back {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--txt-mid); text-decoration: none;
+  font-weight: 600; font-size: 14px; background: var(--glass); border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(var(--glass-blur)); padding: 10px 16px; border-radius: 14px; transition: 0.2s;
+}
+.wos-vip .back:hover { color: var(--txt); background: var(--glass-strong); transform: translateX(-2px); }
+.wos-vip .top .brand {
+  display: flex; align-items: center; gap: 11px; font-family: var(--font-display-stack); font-weight: 600;
+  font-size: 17px; margin-left: auto; white-space: nowrap;
+}
+.wos-vip .top .brand .logo {
+  width: 38px; height: 38px; border-radius: 12px; background: var(--grad-accent); display: grid; place-items: center;
+  box-shadow: 0 8px 20px -8px rgba(103, 232, 249, 0.6);
+}
+
+.wos-vip .card {
+  background: var(--glass); border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 26px; box-shadow: 0 24px 60px -34px rgba(8, 6, 32, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.wos-vip .sec { margin-top: 22px; }
+.wos-vip .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.wos-vip .sec-head h2 { font-size: 20px; }
+.wos-vip .sec-head .hint { font-size: 12.5px; color: var(--txt-dim); font-weight: 600; }
+
+/* ============ VIP HERO ============ */
+.wos-vip .vhero {
+  padding: 26px 30px; position: relative; overflow: hidden;
+  background: radial-gradient(440px 240px at 88% 10%, rgba(255, 210, 122, 0.22), transparent 70%),
+    linear-gradient(115deg, rgba(124, 108, 240, 0.34), rgba(255, 210, 122, 0.1));
+}
+.wos-vip .vhero-top { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.wos-vip .vbadge { position: relative; width: 120px; height: 120px; flex-shrink: 0; display: grid; place-items: center; }
+.wos-vip .vbadge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wos-vip .vbadge .vnum { position: relative; z-index: 2; text-align: center; line-height: 1; }
+.wos-vip .vbadge .vnum small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #3a2c14; }
+.wos-vip .vbadge .vnum b { font-family: var(--font-display-stack); font-weight: 700; font-size: 46px; color: #3a2c14; }
+.wos-vip .vhero-info { flex: 1; min-width: 240px; }
+.wos-vip .vhero-info .vtitle { font-family: var(--font-display-stack); font-weight: 600; font-size: 27px; }
+.wos-vip .vhero-info .vsub { color: var(--txt-mid); font-size: 14px; margin-top: 3px; }
+.wos-vip .vpoints {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-brd); padding: 8px 14px; border-radius: 30px; font-weight: 700; font-size: 13.5px;
+}
+.wos-vip .vpoints b { color: var(--amber); }
+
+/* progress bar with milestones */
+.wos-vip .vprog-wrap { margin-top: 24px; }
+.wos-vip .vprog-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--txt-dim); margin-bottom: 9px; }
+.wos-vip .vprog-meta .nx { color: var(--ice); }
+.wos-vip .vprog { position: relative; height: 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.09); overflow: hidden; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); }
+.wos-vip .vprog .fill {
+  position: absolute; inset: 0; width: 0; border-radius: 20px;
+  background: linear-gradient(120deg, #ffe09a, #ffb27a); box-shadow: 0 0 18px rgba(255, 210, 122, 0.6);
+  transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wos-vip .vprog .fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 18px);
+  background-size: 200% 100%; animation: vipStripe 5s linear infinite;
+}
+@keyframes vipStripe { to { background-position: 200% 0; } }
+.wos-vip .milestones { display: flex; gap: 10px; margin-top: 16px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.wos-vip .ms { flex: 0 0 auto; width: 120px; border-radius: 16px; padding: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); position: relative; transition: 0.2s; }
+.wos-vip .ms.done { border-color: rgba(126, 224, 198, 0.4); background: linear-gradient(160deg, rgba(126, 224, 198, 0.14), rgba(255, 255, 255, 0.03)); }
+.wos-vip .ms.next { border-color: rgba(255, 210, 122, 0.5); box-shadow: 0 0 0 2px rgba(255, 210, 122, 0.18); }
+.wos-vip .ms .mlv { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber); }
+.wos-vip .ms .mrew { font-size: 12px; color: var(--txt-mid); font-weight: 600; margin-top: 7px; line-height: 1.35; }
+.wos-vip .ms .mtick { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+.wos-vip .ms.done .mtick { background: var(--mint); }
+.wos-vip .ms .mtick svg { width: 11px; height: 11px; }
+
+/* demo earn */
+.wos-vip .earn { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.wos-vip .earn span { font-size: 12px; color: var(--txt-dim); font-weight: 600; }
+.wos-vip .earn button { font-family: inherit; font-weight: 700; font-size: 12.5px; color: #15203a; background: var(--grad-accent); border: none; padding: 9px 14px; border-radius: 11px; cursor: pointer; transition: 0.18s; }
+.wos-vip .earn button:hover { transform: translateY(-1px); }
+.wos-vip .earn button.ghost { background: rgba(255, 255, 255, 0.06); color: var(--txt-mid); border: 1px solid var(--glass-brd); }
+
+/* ============ generic gallery grid ============ */
+.wos-vip .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 880px) { .wos-vip .gal { grid-template-columns: repeat(2, 1fr); } }
+.wos-vip .git { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: 0.18s; background: rgba(255, 255, 255, 0.04); }
+.wos-vip .git:hover { transform: translateY(-3px); }
+.wos-vip .git.sel { border-color: var(--ice); box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.25); }
+.wos-vip .git .preview { height: 74px; width: 100%; }
+.wos-vip .git .cap { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 11px; }
+.wos-vip .git .cap b { font-size: 12.5px; font-weight: 700; }
+.wos-vip .git .cap .req { font-size: 10px; font-weight: 800; letter-spacing: 0.03em; color: var(--amber); }
+.wos-vip .git.locked { cursor: not-allowed; }
+.wos-vip .git.locked .preview { filter: grayscale(0.6) brightness(0.55); }
+.wos-vip .git .lock { position: absolute; top: 8px; right: 8px; z-index: 4; width: 24px; height: 24px; border-radius: 50%; background: rgba(10, 8, 28, 0.7); display: grid; place-items: center; }
+.wos-vip .git .lock svg { width: 13px; height: 13px; color: var(--amber); }
+.wos-vip .git:not(.locked) .lock { display: none; }
+.wos-vip .git .equipped { position: absolute; top: 8px; left: 8px; z-index: 4; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; color: #15203a; background: var(--mint); padding: 3px 8px; border-radius: 20px; display: none; }
+.wos-vip .git.sel .equipped { display: block; }
+
+/* ============ profile banner preview ============ */
+.wos-vip .bprev {
+  height: 150px; display: flex; align-items: flex-end; padding: 18px 20px;
+  border: 1px solid var(--glass-brd); box-shadow: 0 24px 60px -34px rgba(8, 6, 32, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.wos-vip .bprev .pp { display: flex; align-items: center; gap: 14px; }
+.wos-vip .bprev .pp .ava { width: 62px; height: 62px; border-radius: 16px; border: 2.5px solid rgba(255, 255, 255, 0.6); overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7); }
+.wos-vip .bprev .pp .ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wos-vip .bprev .pp .who .nm { display: flex; align-items: center; gap: 8px; }
+.wos-vip .bprev .pp .who .nm b { font-family: var(--font-display-stack); font-weight: 600; font-size: 21px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+.wos-vip .bprev .pp .who .meta { font-size: 12px; color: rgba(255, 255, 255, 0.85); font-weight: 600; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); margin-top: 2px; }
+
+/* VIP pseudo badge */
+.wos-vip .vip-tag {
+  display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-display-stack); font-weight: 700; font-size: 12px;
+  padding: 3px 9px 3px 7px; border-radius: 20px; color: #3a2c14; background: linear-gradient(120deg, #ffe09a, #ffb27a);
+  box-shadow: 0 4px 12px -4px rgba(255, 180, 90, 0.7); white-space: nowrap;
+}
+.wos-vip .vip-tag svg { width: 12px; height: 12px; }
+.wos-vip .vip-tag.t-cyan { background: linear-gradient(120deg, #8ef0ff, #5bb8e6); }
+.wos-vip .vip-tag.t-violet { background: linear-gradient(120deg, #b9a7ff, #8b7cff); color: #fff; }
+
+/* free banner customizer */
+.wos-vip .custom { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 14px; }
+@media (max-width: 760px) { .wos-vip .custom { grid-template-columns: 1fr; } }
+.wos-vip .cpanel { padding: 18px; }
+.wos-vip .fontpick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 560px) { .wos-vip .fontpick { grid-template-columns: 1fr 1fr; } }
+.wos-vip .fopt { padding: 14px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 2px solid transparent; cursor: pointer; text-align: center; color: var(--txt); transition: 0.15s; font-size: 20px; line-height: 1; }
+.wos-vip .fopt small { display: block; font-family: var(--font-sans-stack); font-size: 10px; color: var(--txt-dim); margin-top: 7px; font-weight: 700; letter-spacing: 0.03em; }
+.wos-vip .fopt:hover { background: rgba(255, 255, 255, 0.1); }
+.wos-vip .fopt.sel { border-color: var(--ice); background: rgba(103, 232, 249, 0.12); }
+.wos-vip .fopt.locked { opacity: 0.45; cursor: not-allowed; }
+.wos-vip .namecolor-note { font-size: 12.5px; color: var(--txt-mid); line-height: 1.55; }
+.wos-vip .nm b.name-grad { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(255, 200, 120, 0.35)); }
+.wos-vip .cpanel h4 { font-size: 14px; margin-bottom: 12px; }
+.wos-vip .swatches { display: flex; gap: 9px; flex-wrap: wrap; }
+.wos-vip .sw { width: 34px; height: 34px; border-radius: 10px; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.18); transition: 0.15s; }
+.wos-vip .sw:hover { transform: scale(1.1); }
+.wos-vip .sw.sel { border-color: #fff; box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.35); }
+.wos-vip .emblems { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 6px; }
+.wos-vip .em { aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 2px solid transparent; transition: 0.15s; color: var(--txt-mid); }
+.wos-vip .em:hover { background: rgba(255, 255, 255, 0.1); color: var(--txt); }
+.wos-vip .em.sel { border-color: var(--ice); color: var(--ice); background: rgba(103, 232, 249, 0.12); }
+.wos-vip .em svg { width: 24px; height: 24px; }
+.wos-vip .clabel { font-size: 11.5px; font-weight: 700; color: var(--txt-dim); margin: 14px 0 7px; letter-spacing: 0.03em; }
+.wos-vip .applyfree { font-family: inherit; font-weight: 700; font-size: 13.5px; color: #15203a; background: var(--grad-accent); border: none; padding: 12px 22px; border-radius: 13px; cursor: pointer; }
+
+/* shop */
+.wos-vip .shop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 760px) { .wos-vip .shop { grid-template-columns: 1fr; } }
+.wos-vip .shop-it { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--glass-brd); display: flex; flex-direction: column; }
+.wos-vip .shop-it .top-b { height: 96px; position: relative; }
+.wos-vip .shop-it .tag { position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: #15203a; background: var(--amber); padding: 4px 10px; border-radius: 20px; }
+.wos-vip .shop-it .timer { position: absolute; top: 10px; right: 10px; z-index: 3; font-size: 11px; font-weight: 800; color: #fff; background: rgba(10, 8, 28, 0.62); backdrop-filter: blur(6px); padding: 5px 10px; border-radius: 20px; display: flex; align-items: center; gap: 5px; }
+.wos-vip .shop-it .timer svg { width: 12px; height: 12px; }
+.wos-vip .shop-it .timer.urgent { color: #ffb3b3; background: rgba(120, 20, 30, 0.6); }
+.wos-vip .shop-it .body { padding: 14px 16px 16px; background: rgba(255, 255, 255, 0.04); flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.wos-vip .shop-it .body .knd { font-size: 11px; font-weight: 700; color: var(--ice); letter-spacing: 0.02em; }
+.wos-vip .shop-it .body b { font-family: var(--font-display-stack); font-weight: 600; font-size: 17px; }
+.wos-vip .shop-it .buy { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wos-vip .shop-it .price { font-weight: 800; font-size: 15px; white-space: nowrap; }
+.wos-vip .shop-it .buy button { font-family: inherit; font-weight: 700; font-size: 13px; color: #3a2c14; background: linear-gradient(120deg, #ffe09a, #ffb27a); border: none; padding: 10px 16px; border-radius: 12px; cursor: pointer; transition: 0.18s; }
+.wos-vip .shop-it .buy button:hover { transform: translateY(-1px); }
+
+/* perks list */
+.wos-vip .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wos-vip .perks { grid-template-columns: 1fr; } }
+.wos-vip .perk { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+.wos-vip .perk .pic { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: grid; place-items: center; background: var(--grad-accent); color: #15203a; }
+.wos-vip .perk .pic svg { width: 20px; height: 20px; }
+.wos-vip .perk b { font-size: 13px; font-weight: 700; display: block; }
+.wos-vip .perk span { font-size: 11.5px; color: var(--txt-dim); }
+
+/* toast */
+.wos-vip .toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); z-index: 80;
+  background: rgba(26, 20, 54, 0.96); border: 1px solid var(--glass-brd); backdrop-filter: blur(14px);
+  padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 13.5px; color: var(--txt);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7); opacity: 0; pointer-events: none; transition: 0.3s; display: flex; align-items: center; gap: 9px;
+}
+.wos-vip .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.wos-vip .toast svg { width: 16px; height: 16px; color: var(--mint); }
